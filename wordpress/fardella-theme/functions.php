@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FARDELLA_THEME_VERSION', '1.12.0' );
+define( 'FARDELLA_THEME_VERSION', '1.13.0' );
 define( 'FARDELLA_FORMS_DEBUG', true );
 
 /**
@@ -100,9 +100,8 @@ function fardella_is_wholesale_customer( $user_id = 0 ) {
 	return $user && in_array( 'fardella_wholesale_customer', (array) $user->roles, true );
 }
 
-function fardella_public_markup() {
-	$value = get_option( 'fardella_public_markup', 100 );
-	return is_numeric( $value ) && (float) $value >= 0 ? (float) $value : 100.0;
+function fardella_can_shop_wholesale() {
+	return fardella_is_wholesale_customer() || current_user_can( 'manage_woocommerce' );
 }
 
 function fardella_apply_role_price( $price, $product ) {
@@ -110,21 +109,12 @@ function fardella_apply_role_price( $price, $product ) {
 		return $price;
 	}
 
+	if ( ! fardella_can_shop_wholesale() ) {
+		return '';
+	}
+
 	$wholesale = $product->get_meta( '_fardella_wholesale_price', true );
-	if ( '' === $wholesale || ! is_numeric( $wholesale ) ) {
-		return $price;
-	}
-
-	if ( fardella_is_wholesale_customer() ) {
-		return (string) wc_format_decimal( $wholesale );
-	}
-
-	$markup = fardella_public_markup();
-	if ( $markup > 0 ) {
-		return (string) wc_format_decimal( (float) $wholesale * ( 1 + ( $markup / 100 ) ) );
-	}
-
-	return (string) wc_format_decimal( $wholesale );
+	return ( '' !== $wholesale && is_numeric( $wholesale ) ) ? (string) wc_format_decimal( $wholesale ) : $price;
 }
 add_filter( 'woocommerce_product_get_price', 'fardella_apply_role_price', 20, 2 );
 add_filter( 'woocommerce_product_get_regular_price', 'fardella_apply_role_price', 20, 2 );
@@ -141,15 +131,45 @@ function fardella_archive_image_size() {
 add_filter( 'single_product_archive_thumbnail_size', 'fardella_archive_image_size' );
 
 function fardella_price_html( $html, $product ) {
+	if ( ! fardella_can_shop_wholesale() ) {
+		return '<a class="price-login-required" href="' . esc_url( home_url( '/mayoristas/' ) ) . '">Ingresá para ver precios mayoristas</a>';
+	}
+
 	$wholesale = $product->get_meta( '_fardella_wholesale_price', true );
 	if ( '' === $wholesale ) {
 		return $html;
 	}
 
-	$label = fardella_is_wholesale_customer() ? 'Precio mayorista + IVA' : 'Precio minorista';
-	return $html . '<small class="fardella-price-label">' . esc_html( $label ) . '</small>';
+	return $html . '<small class="fardella-price-label">Precio mayorista + IVA</small>';
 }
 add_filter( 'woocommerce_get_price_html', 'fardella_price_html', 30, 2 );
+
+function fardella_wholesale_is_purchasable( $purchasable, $product ) {
+	return fardella_can_shop_wholesale() ? $purchasable : false;
+}
+add_filter( 'woocommerce_is_purchasable', 'fardella_wholesale_is_purchasable', 20, 2 );
+add_filter( 'woocommerce_variation_is_purchasable', 'fardella_wholesale_is_purchasable', 20, 2 );
+
+function fardella_wholesale_add_to_cart_validation( $passed ) {
+	if ( ! fardella_can_shop_wholesale() ) {
+		wc_add_notice( 'Ingresá con una cuenta mayorista aprobada para comprar.', 'error' );
+		return false;
+	}
+	return $passed;
+}
+add_filter( 'woocommerce_add_to_cart_validation', 'fardella_wholesale_add_to_cart_validation', 20 );
+
+function fardella_wholesale_gate_commerce_pages() {
+	if ( is_admin() || wp_doing_ajax() || fardella_can_shop_wholesale() ) {
+		return;
+	}
+
+	if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) ) {
+		wp_safe_redirect( add_query_arg( 'acceso', 'mayorista', home_url( '/mayoristas/' ) ) );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'fardella_wholesale_gate_commerce_pages', 20 );
 
 function fardella_add_to_cart_label() {
 	return 'Añadir al carrito';
@@ -390,7 +410,6 @@ function fardella_wholesale_settings_menu() {
 add_action( 'admin_menu', 'fardella_wholesale_settings_menu', 40 );
 
 function fardella_register_settings() {
-	register_setting( 'fardella_wholesale', 'fardella_public_markup', array( 'sanitize_callback' => 'floatval' ) );
 	register_setting( 'fardella_wholesale', 'fardella_wholesale_email', array( 'sanitize_callback' => 'sanitize_email' ) );
 }
 add_action( 'admin_init', 'fardella_register_settings' );
@@ -440,14 +459,10 @@ function fardella_wholesale_settings_page() {
 		<?php endif; ?>
 
 		<h2>Configuración</h2>
-		<p>Configurá el precio público y el email que recibe las nuevas solicitudes. Los precios mayoristas se cargan en cada producto.</p>
+		<p>Configurá el email que recibe las nuevas solicitudes. Los precios mayoristas se cargan en cada producto y solo son visibles para cuentas aprobadas.</p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'fardella_wholesale' ); ?>
 			<table class="form-table" role="presentation">
-				<tr>
-					<th><label for="fardella_public_markup">Recargo para precio público (%)</label></th>
-					<td><input type="number" min="0" step="0.01" id="fardella_public_markup" name="fardella_public_markup" value="<?php echo esc_attr( get_option( 'fardella_public_markup', 100 ) ); ?>"><p class="description">El valor acordado para la venta al público es 100%: duplica el precio mayorista del catálogo. Los clientes mayoristas aprobados ven el precio base al iniciar sesión.</p></td>
-				</tr>
 				<tr>
 					<th><label for="fardella_wholesale_email">Email de aprobaciones</label></th>
 					<td><input type="email" class="regular-text" id="fardella_wholesale_email" name="fardella_wholesale_email" value="<?php echo esc_attr( get_option( 'fardella_wholesale_email', 'info@fardella.com.ar' ) ); ?>"></td>

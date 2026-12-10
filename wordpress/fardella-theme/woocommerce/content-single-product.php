@@ -48,12 +48,12 @@ $can_purchase  = $product->is_purchasable();
 			<?php elseif ( $is_pending ) : ?>
 				<div class="fardella-access-box pending">
 					<i class="fa-regular fa-clock"></i>
-					<div><strong>Solicitud en revisión</strong><span>Te avisaremos por email cuando tu cuenta esté habilitada para comprar.</span></div>
+					<div><strong>Solicitud en revisión</strong><span>Te avisaremos por email cuando tu cuenta esté habilitada para ver precios mayoristas y comprar.</span></div>
 				</div>
 			<?php else : ?>
 				<div class="fardella-access-box">
 					<i class="fa-solid fa-shop-lock"></i>
-					<div><strong>Ingresá para comprar</strong><span>Accedé con una cuenta aprobada para ver tu precio, elegir la cantidad y añadir el producto al carrito.</span></div>
+					<div><strong>Precios exclusivos para clientes mayoristas</strong><span>Ingresá con una cuenta aprobada para ver precios, elegir cantidades y armar tu pedido.</span></div>
 					<div class="fardella-access-actions">
 						<a class="button button-accent" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">Iniciar sesión <i class="fa-solid fa-arrow-right"></i></a>
 						<a class="button button-outline-dark" href="<?php echo esc_url( home_url( '/mayoristas/' ) ); ?>">Solicitar cuenta</a>

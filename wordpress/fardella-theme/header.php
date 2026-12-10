@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $theme_uri  = get_template_directory_uri();
 $cart_count = function_exists( 'WC' ) && WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+$can_shop   = function_exists( 'fardella_can_shop_wholesale' ) && fardella_can_shop_wholesale();
 $catalog_categories = array();
 if ( function_exists( 'fardella_catalog_data' ) ) {
 	$catalog_items = fardella_catalog_data();
@@ -32,7 +33,7 @@ if ( function_exists( 'fardella_catalog_data' ) ) {
 <?php wp_body_open(); ?>
 <div class="announcement">
 	<span>FARDELLA S.A.</span>
-	<span>Ciclismo desde 1939</span>
+	<span>Distribuidor mayorista desde 1939</span>
 	<span>Envíos a todo el país</span>
 </div>
 <header class="site-header">
@@ -60,7 +61,9 @@ if ( function_exists( 'fardella_catalog_data' ) ) {
 	<div class="header-actions">
 		<button class="icon-button search-toggle" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
 		<a class="icon-button account-link" href="<?php echo esc_url( home_url( '/mi-cuenta/' ) ); ?>" aria-label="Mi cuenta"><i class="fa-regular fa-user"></i></a>
-		<a class="icon-button cart-link" href="<?php echo esc_url( function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/carrito/' ) ); ?>" aria-label="Ver carrito"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" data-cart-count><?php echo esc_html( $cart_count ); ?></span></a>
+		<?php if ( $can_shop ) : ?>
+			<a class="icon-button cart-link" href="<?php echo esc_url( function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/carrito/' ) ); ?>" aria-label="Ver carrito"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" data-cart-count><?php echo esc_html( $cart_count ); ?></span></a>
+		<?php endif; ?>
 	</div>
 </header>
 <aside class="mobile-menu" aria-hidden="true">
@@ -81,7 +84,7 @@ if ( function_exists( 'fardella_catalog_data' ) ) {
 		<a href="<?php echo esc_url( home_url( '/#consulta' ) ); ?>">Consultá</a>
 		<a href="<?php echo esc_url( home_url( '/mi-cuenta/' ) ); ?>">Mi cuenta</a>
 	</nav>
-	<p>Todo para disfrutar del ciclismo.</p>
+	<p>Todo para hacer crecer tu bicicletería.</p>
 </aside>
 <div class="menu-backdrop"></div>
 <div class="search-panel" aria-hidden="true">

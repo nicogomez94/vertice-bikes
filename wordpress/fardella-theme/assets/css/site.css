@@ -4309,6 +4309,27 @@ p {
   text-transform: uppercase;
 }
 
+.price-login-required {
+  display: inline-block;
+  max-width: 210px;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.price-login-required:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fardella-product-price .price-login-required {
+  max-width: none;
+  font-size: 14px;
+}
+
 .fardella-price-label {
   margin-top: 5px;
   display: block;

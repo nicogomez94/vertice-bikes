@@ -172,7 +172,7 @@ function fardella_wholesale_gate_commerce_pages() {
 add_action( 'template_redirect', 'fardella_wholesale_gate_commerce_pages', 20 );
 
 function fardella_add_to_cart_label() {
-	return 'Añadir al carrito';
+	return fardella_can_shop_wholesale() ? 'Añadir al carrito' : 'Ver producto';
 }
 add_filter( 'woocommerce_product_single_add_to_cart_text', 'fardella_add_to_cart_label' );
 add_filter( 'woocommerce_product_add_to_cart_text', 'fardella_add_to_cart_label' );

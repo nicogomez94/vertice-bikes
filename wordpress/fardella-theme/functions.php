@@ -152,7 +152,7 @@ add_filter( 'single_product_archive_thumbnail_size', 'fardella_archive_image_siz
 
 function fardella_price_html( $html, $product ) {
 	if ( fardella_is_retail_store() ) {
-		return $html . '<small class="fardella-price-label">Precio final</small>';
+		return $html . '<small class="fardella-price-label">Precio minorista</small>';
 	}
 
 	if ( ! fardella_can_shop_wholesale() ) {

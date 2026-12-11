@@ -9,8 +9,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FARDELLA_THEME_VERSION', '1.13.0' );
+define( 'FARDELLA_THEME_VERSION', '1.14.0' );
 define( 'FARDELLA_FORMS_DEBUG', true );
+
+function fardella_store_mode() {
+	$mode = defined( 'FARDELLA_STORE_MODE' ) ? FARDELLA_STORE_MODE : 'wholesale';
+	return in_array( $mode, array( 'retail', 'wholesale' ), true ) ? $mode : 'wholesale';
+}
+
+function fardella_is_retail_store() {
+	return 'retail' === fardella_store_mode();
+}
 
 /**
  * Fardella is a live store. Keep WooCommerce's onboarding wizard from
@@ -104,16 +113,27 @@ function fardella_can_shop_wholesale() {
 	return fardella_is_wholesale_customer() || current_user_can( 'manage_woocommerce' );
 }
 
+function fardella_public_markup() {
+	$value = get_option( 'fardella_public_markup', 100 );
+	return is_numeric( $value ) && (float) $value >= 0 ? (float) $value : 100.0;
+}
+
 function fardella_apply_role_price( $price, $product ) {
 	if ( is_admin() && ! wp_doing_ajax() ) {
 		return $price;
+	}
+
+	$wholesale = $product->get_meta( '_fardella_wholesale_price', true );
+
+	if ( fardella_is_retail_store() ) {
+		$base = ( '' !== $wholesale && is_numeric( $wholesale ) ) ? (float) $wholesale : (float) $price;
+		return (string) wc_format_decimal( $base * ( 1 + ( fardella_public_markup() / 100 ) ) );
 	}
 
 	if ( ! fardella_can_shop_wholesale() ) {
 		return '';
 	}
 
-	$wholesale = $product->get_meta( '_fardella_wholesale_price', true );
 	return ( '' !== $wholesale && is_numeric( $wholesale ) ) ? (string) wc_format_decimal( $wholesale ) : $price;
 }
 add_filter( 'woocommerce_product_get_price', 'fardella_apply_role_price', 20, 2 );
@@ -131,6 +151,10 @@ function fardella_archive_image_size() {
 add_filter( 'single_product_archive_thumbnail_size', 'fardella_archive_image_size' );
 
 function fardella_price_html( $html, $product ) {
+	if ( fardella_is_retail_store() ) {
+		return $html . '<small class="fardella-price-label">Precio final</small>';
+	}
+
 	if ( ! fardella_can_shop_wholesale() ) {
 		return '<a class="price-login-required" href="' . esc_url( home_url( '/mayoristas/' ) ) . '">Ingresá para ver precios mayoristas</a>';
 	}
@@ -145,12 +169,19 @@ function fardella_price_html( $html, $product ) {
 add_filter( 'woocommerce_get_price_html', 'fardella_price_html', 30, 2 );
 
 function fardella_wholesale_is_purchasable( $purchasable, $product ) {
+	if ( fardella_is_retail_store() ) {
+		return $purchasable;
+	}
 	return fardella_can_shop_wholesale() ? $purchasable : false;
 }
 add_filter( 'woocommerce_is_purchasable', 'fardella_wholesale_is_purchasable', 20, 2 );
 add_filter( 'woocommerce_variation_is_purchasable', 'fardella_wholesale_is_purchasable', 20, 2 );
 
 function fardella_wholesale_add_to_cart_validation( $passed ) {
+	if ( fardella_is_retail_store() ) {
+		return $passed;
+	}
+
 	if ( ! fardella_can_shop_wholesale() ) {
 		wc_add_notice( 'Ingresá con una cuenta mayorista aprobada para comprar.', 'error' );
 		return false;
@@ -160,6 +191,14 @@ function fardella_wholesale_add_to_cart_validation( $passed ) {
 add_filter( 'woocommerce_add_to_cart_validation', 'fardella_wholesale_add_to_cart_validation', 20 );
 
 function fardella_wholesale_gate_commerce_pages() {
+	if ( fardella_is_retail_store() ) {
+		if ( function_exists( 'is_page' ) && is_page( 'mayoristas' ) ) {
+			wp_safe_redirect( home_url( '/' ) );
+			exit;
+		}
+		return;
+	}
+
 	if ( is_admin() || wp_doing_ajax() || fardella_can_shop_wholesale() ) {
 		return;
 	}
@@ -172,7 +211,7 @@ function fardella_wholesale_gate_commerce_pages() {
 add_action( 'template_redirect', 'fardella_wholesale_gate_commerce_pages', 20 );
 
 function fardella_add_to_cart_label() {
-	return fardella_can_shop_wholesale() ? 'Añadir al carrito' : 'Ver producto';
+	return ( fardella_is_retail_store() || fardella_can_shop_wholesale() ) ? 'Añadir al carrito' : 'Ver producto';
 }
 add_filter( 'woocommerce_product_single_add_to_cart_text', 'fardella_add_to_cart_label' );
 add_filter( 'woocommerce_product_add_to_cart_text', 'fardella_add_to_cart_label' );
@@ -398,6 +437,10 @@ function fardella_handle_wholesale_admin_action() {
 add_action( 'admin_init', 'fardella_handle_wholesale_admin_action' );
 
 function fardella_wholesale_settings_menu() {
+	if ( fardella_is_retail_store() ) {
+		return;
+	}
+
 	add_submenu_page(
 		'woocommerce',
 		'Solicitudes mayoristas',

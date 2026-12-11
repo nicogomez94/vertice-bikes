@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $theme_uri = get_template_directory_uri();
+$retail    = function_exists( 'fardella_is_retail_store' ) && fardella_is_retail_store();
 ?>
 <footer class="footer">
 	<div class="footer-main">
@@ -19,7 +20,7 @@ $theme_uri = get_template_directory_uri();
 			<a href="<?php echo esc_url( home_url( '/#categorias' ) ); ?>">Categorías</a>
 			<a href="<?php echo esc_url( home_url( '/#productos' ) ); ?>">Productos</a>
 			<a href="<?php echo esc_url( home_url( '/#marcas' ) ); ?>">Marcas</a>
-			<a href="<?php echo esc_url( home_url( '/mayoristas/' ) ); ?>">Acceso mayorista</a>
+			<?php if ( ! $retail ) : ?><a href="<?php echo esc_url( home_url( '/mayoristas/' ) ); ?>">Acceso mayorista</a><?php endif; ?>
 			<a href="<?php echo esc_url( home_url( '/#consulta' ) ); ?>">Contacto</a>
 		</nav>
 		<div class="footer-contact"><a href="mailto:info@fardella.com.ar">info@fardella.com.ar</a><a href="tel:+541160204963">11-6020-4963</a></div>

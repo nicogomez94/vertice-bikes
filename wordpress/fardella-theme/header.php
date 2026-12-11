@@ -11,7 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $theme_uri  = get_template_directory_uri();
 $cart_count = function_exists( 'WC' ) && WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
-$can_shop   = function_exists( 'fardella_can_shop_wholesale' ) && fardella_can_shop_wholesale();
+$retail     = function_exists( 'fardella_is_retail_store' ) && fardella_is_retail_store();
+$can_shop   = $retail || ( function_exists( 'fardella_can_shop_wholesale' ) && fardella_can_shop_wholesale() );
 $catalog_categories = array();
 if ( function_exists( 'fardella_catalog_data' ) ) {
 	$catalog_items = fardella_catalog_data();
@@ -33,7 +34,7 @@ if ( function_exists( 'fardella_catalog_data' ) ) {
 <?php wp_body_open(); ?>
 <div class="announcement">
 	<span>FARDELLA S.A.</span>
-	<span>Distribuidor mayorista desde 1939</span>
+	<span><?php echo esc_html( $retail ? 'Ciclismo desde 1939' : 'Distribuidor mayorista desde 1939' ); ?></span>
 	<span>Envíos a todo el país</span>
 </div>
 <header class="site-header">
@@ -56,7 +57,7 @@ if ( function_exists( 'fardella_catalog_data' ) ) {
 			</div>
 		</div>
 		<a href="<?php echo esc_url( home_url( '/#marcas' ) ); ?>">Marcas</a>
-		<a class="wholesale-nav" href="<?php echo esc_url( home_url( '/mayoristas/' ) ); ?>">Mayoristas</a>
+		<?php if ( ! $retail ) : ?><a class="wholesale-nav" href="<?php echo esc_url( home_url( '/mayoristas/' ) ); ?>">Mayoristas</a><?php endif; ?>
 	</nav>
 	<div class="header-actions">
 		<button class="icon-button search-toggle" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
@@ -80,11 +81,11 @@ if ( function_exists( 'fardella_catalog_data' ) ) {
 			</div>
 		</div>
 		<a href="<?php echo esc_url( home_url( '/#marcas' ) ); ?>">Marcas</a>
-		<a href="<?php echo esc_url( home_url( '/mayoristas/' ) ); ?>">Mayoristas</a>
+		<?php if ( ! $retail ) : ?><a href="<?php echo esc_url( home_url( '/mayoristas/' ) ); ?>">Mayoristas</a><?php endif; ?>
 		<a href="<?php echo esc_url( home_url( '/#consulta' ) ); ?>">Consultá</a>
 		<a href="<?php echo esc_url( home_url( '/mi-cuenta/' ) ); ?>">Mi cuenta</a>
 	</nav>
-	<p>Todo para hacer crecer tu bicicletería.</p>
+	<p><?php echo esc_html( $retail ? 'Todo para disfrutar del ciclismo.' : 'Todo para hacer crecer tu bicicletería.' ); ?></p>
 </aside>
 <div class="menu-backdrop"></div>
 <div class="search-panel" aria-hidden="true">

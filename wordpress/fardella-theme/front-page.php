@@ -75,6 +75,9 @@ $retail = fardella_is_retail_store();
 				$category = $product->get_meta( '_fardella_group', true ) ?: 'otros';
 				$type     = $product->get_meta( '_fardella_type', true ) ?: 'Producto';
 				$brand    = $product->get_meta( '_fardella_brand', true ) ?: ( $retail ? 'Sprint Coffee' : 'Fardella' );
+				if ( $retail && false !== stripos( $brand, 'Fardella' ) ) {
+					$brand = 'Producto';
+				}
 				?>
 				<article class="product-card" data-product-card data-category="<?php echo esc_attr( $category ); ?>">
 					<a class="product-image-wrap" href="<?php the_permalink(); ?>" aria-label="Ver <?php the_title_attribute(); ?>">

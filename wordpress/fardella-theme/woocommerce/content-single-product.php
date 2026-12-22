@@ -32,7 +32,7 @@ $can_purchase  = $product->is_purchasable();
 			<p class="eyebrow dark"><?php echo esc_html( $category_name ); ?></p>
 			<h1><?php the_title(); ?></h1>
 			<div class="fardella-product-price"><?php echo wp_kses_post( $product->get_price_html() ); ?></div>
-			<div class="fardella-product-description"><?php echo wp_kses_post( wpautop( $product->get_short_description() ) ); ?></div>
+			<div class="fardella-product-description"><?php echo wp_kses_post( wpautop( fardella_retail_brand_copy( $product->get_short_description() ) ) ); ?></div>
 
 			<dl class="fardella-product-meta">
 				<div><dt>Código</dt><dd><?php echo esc_html( $product->get_sku() ); ?></dd></div>

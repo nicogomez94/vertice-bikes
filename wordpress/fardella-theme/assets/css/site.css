@@ -5531,8 +5531,10 @@ p {
 }
 
 .sprint-coffee .wordmark img {
+  width: 100% !important;
+  height: 100% !important;
   mix-blend-mode: normal;
-  object-fit: contain;
+  object-fit: contain !important;
 }
 
 .sprint-coffee .hero-cinematic {

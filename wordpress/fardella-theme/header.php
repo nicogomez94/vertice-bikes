@@ -40,7 +40,7 @@ if ( function_exists( 'fardella_catalog_data' ) ) {
 <header class="site-header">
 	<button class="icon-button menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
 	<a class="wordmark" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( $retail ? 'Sprint Coffee, inicio' : 'Fardella S.A., inicio' ); ?>">
-		<img src="<?php echo esc_url( $theme_uri . ( $retail ? '/assets/images/sprint-coffee/logo.png' : '/assets/images/fardella/logo-fardella-official.png' ) ); ?>" alt="<?php echo esc_attr( $retail ? 'Sprint Coffee' : 'Fardella S.A.' ); ?>">
+		<img src="<?php echo esc_url( $theme_uri . ( $retail ? '/assets/images/sprint-coffee/logo.png' : '/assets/images/fardella/logo-fardella-official.png' ) ); ?>" alt="<?php echo esc_attr( $retail ? 'Sprint Coffee' : 'Fardella S.A.' ); ?>"<?php echo $retail ? ' style="width:76px!important;height:70px!important;max-width:none!important;object-fit:contain!important"' : ''; ?>>
 	</a>
 	<nav class="desktop-nav" aria-label="Navegación principal">
 		<a href="<?php echo esc_url( home_url( '/#categorias' ) ); ?>">Categorías</a>

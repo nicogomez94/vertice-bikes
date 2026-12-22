@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FARDELLA_THEME_VERSION', '1.15.0' );
+define( 'FARDELLA_THEME_VERSION', '1.15.1' );
 define( 'FARDELLA_FORMS_DEBUG', true );
 
 function fardella_store_mode() {

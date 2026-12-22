@@ -155,7 +155,7 @@ const setupInquiryForm = () => {
       data.get("mensaje")
     ].join("\n");
     status.textContent = "Listo: abrimos tu correo con la consulta completa para que puedas revisarla y enviarla.";
-    window.location.href = `mailto:info@fardella.com.ar?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${window.fardellaForms?.contactEmail || "info@fardella.com.ar"}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 };
 

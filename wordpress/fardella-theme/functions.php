@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FARDELLA_THEME_VERSION', '1.14.0' );
+define( 'FARDELLA_THEME_VERSION', '1.15.0' );
 define( 'FARDELLA_FORMS_DEBUG', true );
 
 function fardella_store_mode() {
@@ -20,6 +20,19 @@ function fardella_store_mode() {
 function fardella_is_retail_store() {
 	return 'retail' === fardella_store_mode();
 }
+
+function fardella_retail_brand_copy( $content ) {
+	if ( ! fardella_is_retail_store() || is_admin() || ! is_string( $content ) ) {
+		return $content;
+	}
+	return str_replace(
+		array( 'Fardella S.A.', 'Fardella', 'FARDELLA' ),
+		array( 'Sprint Coffee', 'Sprint Coffee', 'SPRINT COFFEE' ),
+		$content
+	);
+}
+add_filter( 'the_content', 'fardella_retail_brand_copy', 20 );
+add_filter( 'woocommerce_short_description', 'fardella_retail_brand_copy', 20 );
 
 /**
  * Fardella is a live store. Keep WooCommerce's onboarding wizard from
@@ -77,6 +90,7 @@ function fardella_enqueue_assets() {
 		'fardellaForms',
 		array(
 			'debug' => FARDELLA_FORMS_DEBUG,
+			'contactEmail' => fardella_is_retail_store() ? 'info@sprintcoffee.com.ar' : 'info@fardella.com.ar',
 		)
 	);
 }

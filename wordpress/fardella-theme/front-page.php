@@ -18,14 +18,14 @@ $retail = fardella_is_retail_store();
 		</div>
 		<div class="hero-shade" aria-hidden="true"></div>
 		<div class="hero-copy">
-			<div class="hero-kicker"><span aria-hidden="true"></span><p class="eyebrow"><?php echo esc_html( $retail ? 'Fardella · Ciclismo desde 1939' : 'Fardella · Distribuidor mayorista' ); ?></p></div>
+			<div class="hero-kicker"><span aria-hidden="true"></span><p class="eyebrow"><?php echo esc_html( $retail ? 'Sprint Coffee · Cyclist coffee shop' : 'Fardella · Distribuidor mayorista' ); ?></p></div>
 			<h1 id="hero-title">Todo para tu<br><em><?php echo esc_html( $retail ? 'bicicleta.' : 'bicicletería.' ); ?></em></h1>
 			<p class="hero-description"><?php echo esc_html( $retail ? 'Bicicletas, repuestos y accesorios para disfrutar cada salida a tu manera.' : 'Bicicletas, repuestos y accesorios para acompañar el crecimiento de tu negocio.' ); ?></p>
 			<div class="hero-actions">
 				<a class="button button-accent" href="#productos"><?php echo esc_html( $retail ? 'Comprar online' : 'Ingresar al catálogo' ); ?> <i class="fa-solid fa-arrow-right"></i></a>
 				<?php if ( ! $retail ) : ?><a class="button button-outline" href="<?php echo esc_url( home_url( '/mayoristas/' ) ); ?>">Acceso mayorista</a><?php endif; ?>
 			</div>
-			<div class="hero-footnote"><span><?php echo esc_html( $retail ? 'COMPRA ONLINE Y ENVÍOS A TODO EL PAÍS' : 'PRECIOS EXCLUSIVOS PARA CLIENTES AUTORIZADOS' ); ?></span><span>DESDE 1939</span></div>
+			<div class="hero-footnote"><span><?php echo esc_html( $retail ? 'COMPRA ONLINE Y ENVÍOS A TODO EL PAÍS' : 'PRECIOS EXCLUSIVOS PARA CLIENTES AUTORIZADOS' ); ?></span><?php if ( ! $retail ) : ?><span>DESDE 1939</span><?php endif; ?></div>
 		</div>
 		<div class="hero-pagination" aria-label="Cambiar imagen destacada">
 			<button class="active" type="button" data-hero-go="0" aria-label="Ver bicicleta" aria-pressed="true"></button>
@@ -34,14 +34,14 @@ $retail = fardella_is_retail_store();
 		</div>
 	</section>
 
-	<section class="trust-strip" aria-label="<?php echo esc_attr( $retail ? 'Beneficios de comprar en Fardella' : 'Servicios para comercios' ); ?>">
+	<section class="trust-strip" aria-label="<?php echo esc_attr( $retail ? 'Beneficios de comprar en Sprint Coffee' : 'Servicios para comercios' ); ?>">
 		<article><i class="fa-solid <?php echo esc_attr( $retail ? 'fa-bicycle' : 'fa-store' ); ?>"></i><div><strong><?php echo esc_html( $retail ? 'Todo para tu bicicleta' : 'Un portal para tu comercio' ); ?></strong><span><?php echo esc_html( $retail ? 'Bicicletas, repuestos y accesorios' : 'Precios exclusivos con aprobación' ); ?></span></div></article>
 		<article><i class="fa-solid fa-cart-shopping"></i><div><strong>Armá tu pedido online</strong><span>Elegí productos y cantidades</span></div></article>
 		<article><i class="fa-solid <?php echo esc_attr( $retail ? 'fa-truck-fast' : 'fa-headset' ); ?>"></i><div><strong><?php echo esc_html( $retail ? 'Envíos a todo el país' : 'Atención directa' ); ?></strong><span><?php echo esc_html( $retail ? 'Recibí tu compra donde estés' : 'Coordinamos pago y entrega' ); ?></span></div></article>
 	</section>
 
 	<section class="categories section-pad" id="categorias">
-		<div class="section-heading fade-in"><div><p class="eyebrow dark">Explorá Fardella</p><h2><?php echo esc_html( $retail ? 'Más que' : 'Todo para' ); ?><br><em><?php echo esc_html( $retail ? 'bicicletas.' : 'tu comercio.' ); ?></em></h2></div><p><?php echo esc_html( $retail ? 'Una selección para equipar cada salida, desde la bicicleta completa hasta los detalles que hacen la diferencia.' : 'Un catálogo integral para abastecer tu bicicletería con bicicletas, repuestos, componentes y accesorios.' ); ?></p></div>
+		<div class="section-heading fade-in"><div><p class="eyebrow dark"><?php echo esc_html( $retail ? 'Explorá Sprint Coffee' : 'Explorá Fardella' ); ?></p><h2><?php echo esc_html( $retail ? 'Más que' : 'Todo para' ); ?><br><em><?php echo esc_html( $retail ? 'bicicletas.' : 'tu comercio.' ); ?></em></h2></div><p><?php echo esc_html( $retail ? 'Una selección para equipar cada salida, desde la bicicleta completa hasta los detalles que hacen la diferencia.' : 'Un catálogo integral para abastecer tu bicicletería con bicicletas, repuestos, componentes y accesorios.' ); ?></p></div>
 		<div class="category-grid">
 			<a class="category-card" href="<?php echo esc_url( home_url( '/product-category/bicicletas/' ) ); ?>"><i class="fa-solid fa-bicycle"></i><h3>Bicicletas</h3><p>Opciones urbanas y MTB.</p><span>Ver productos <i class="fa-solid fa-arrow-right"></i></span></a>
 			<a class="category-card" href="<?php echo esc_url( home_url( '/product-category/repuestos/' ) ); ?>"><i class="fa-solid fa-gears"></i><h3>Repuestos</h3><p>Cámaras, cubiertas y transmisión.</p><span>Ver productos <i class="fa-solid fa-arrow-right"></i></span></a>
@@ -74,7 +74,7 @@ $retail = fardella_is_retail_store();
 				$terms    = wp_get_post_terms( get_the_ID(), 'product_cat' );
 				$category = $product->get_meta( '_fardella_group', true ) ?: 'otros';
 				$type     = $product->get_meta( '_fardella_type', true ) ?: 'Producto';
-				$brand    = $product->get_meta( '_fardella_brand', true ) ?: 'Fardella';
+				$brand    = $product->get_meta( '_fardella_brand', true ) ?: ( $retail ? 'Sprint Coffee' : 'Fardella' );
 				?>
 				<article class="product-card" data-product-card data-category="<?php echo esc_attr( $category ); ?>">
 					<a class="product-image-wrap" href="<?php the_permalink(); ?>" aria-label="Ver <?php the_title_attribute(); ?>">
@@ -100,12 +100,12 @@ $retail = fardella_is_retail_store();
 	</section>
 
 	<section class="split-story" id="nosotros">
-		<div class="story-image"><img src="<?php echo esc_url( $u . '/assets/images/fardella/toscana-azul.jpg' ); ?>" alt="Bicicleta urbana Toscana azul del catálogo Fardella" loading="lazy"><span class="image-index">FARDELLA / CICLISMO</span></div>
+		<div class="story-image"><img src="<?php echo esc_url( $u . '/assets/images/fardella/toscana-azul.jpg' ); ?>" alt="Bicicleta urbana Toscana azul" loading="lazy"><span class="image-index"><?php echo esc_html( $retail ? 'SPRINT COFFEE / CICLISMO' : 'FARDELLA / CICLISMO' ); ?></span></div>
 		<div class="story-copy">
 			<p class="eyebrow">Quiénes somos</p><h2>Una historia<br>que sigue rodando.</h2>
-			<p>Desde 1939, Fardella S.A. fabrica, importa y distribuye productos para el mundo de la bicicleta. Como empresa familiar, acompañamos a <?php echo esc_html( $retail ? 'ciclistas' : 'comercios' ); ?> de todo el país con variedad, experiencia y atención cercana.</p>
+			<p><?php if ( $retail ) : ?>En Sprint Coffee compartimos la pasión por el ciclismo y elegimos bicicletas, componentes y accesorios para acompañarte en cada salida. Encontrá lo que necesitás para rodar a tu manera.<?php else : ?>Desde 1939, Fardella S.A. fabrica, importa y distribuye productos para el mundo de la bicicleta. Como empresa familiar, acompañamos a comercios de todo el país con variedad, experiencia y atención cercana.<?php endif; ?></p>
 			<ul><li><i class="fa-solid fa-circle-check"></i> <?php echo esc_html( $retail ? 'Bicicletas para ciudad y montaña' : 'Surtido integral para bicicleterías' ); ?></li><li><i class="fa-solid fa-circle-check"></i> Componentes y repuestos</li><li><i class="fa-solid fa-circle-check"></i> <?php echo esc_html( $retail ? 'Accesorios para cada salida' : 'Atención comercial personalizada' ); ?></li></ul>
-			<a class="text-link" href="mailto:info@fardella.com.ar">Hablemos <i class="fa-solid fa-arrow-right"></i></a>
+			<a class="text-link" href="mailto:<?php echo esc_attr( $retail ? 'info@sprintcoffee.com.ar' : 'info@fardella.com.ar' ); ?>">Hablemos <i class="fa-solid fa-arrow-right"></i></a>
 		</div>
 	</section>
 
@@ -117,7 +117,7 @@ $retail = fardella_is_retail_store();
 			<article class="brand-card fade-in"><div class="brand-logo"><img src="<?php echo esc_url( $u . '/assets/images/brands/audax.png' ); ?>" alt="Audax" loading="lazy"></div><span class="brand-name">Audax</span><p>Bicicletas de alto rendimiento con una fuerte presencia en Sudamérica.</p></article>
 			<article class="brand-card fade-in"><div class="brand-logo"><img src="<?php echo esc_url( $u . '/assets/images/brands/named-sport.png' ); ?>" alt="Named Sport" loading="lazy"></div><span class="brand-name">Named Sport</span><p>Nutrición deportiva pensada para acompañar el rendimiento sobre la bici.</p></article>
 			<article class="brand-card fade-in"><div class="brand-logo"><img src="<?php echo esc_url( $u . '/assets/images/brands/battle.jpg' ); ?>" alt="Battle" loading="lazy"></div><span class="brand-name">Battle</span><p>Bicicletas versátiles para movilidad urbana, montaña y uso recreativo.</p></article>
-			<article class="brand-card fade-in"><div class="brand-logo"><img src="<?php echo esc_url( $u . '/assets/images/brands/skin-red.jpg' ); ?>" alt="Skin Red Native Bikes" loading="lazy"></div><span class="brand-name">Skin Red</span><p>Una marca del grupo Fardella con trayectoria en el mercado ciclista argentino.</p></article>
+			<article class="brand-card fade-in"><div class="brand-logo"><img src="<?php echo esc_url( $u . '/assets/images/brands/skin-red.jpg' ); ?>" alt="Skin Red Native Bikes" loading="lazy"></div><span class="brand-name">Skin Red</span><p>Bicicletas y componentes para descubrir nuevas rutas y disfrutar cada trayecto.</p></article>
 		</div>
 		<p class="brands-more">También trabajamos líneas de <strong>Philco</strong> y <strong>SKD Components</strong>.</p>
 	</section>
@@ -135,7 +135,7 @@ $retail = fardella_is_retail_store();
 	</section>
 
 	<section class="inquiry section-pad" id="consulta" aria-labelledby="inquiry-title">
-		<div class="inquiry-intro fade-in"><p class="eyebrow dark"><?php echo esc_html( $retail ? 'Armá tu consulta' : 'Atención mayorista' ); ?></p><h2 id="inquiry-title">Contanos qué<br><em>necesitás.</em></h2><p><?php echo esc_html( $retail ? 'Dejanos tus datos y contanos qué producto estás buscando. El equipo de Fardella te acompaña con disponibilidad, alternativas y asesoramiento personalizado.' : 'Dejanos los datos de tu comercio y contanos qué productos estás buscando. El equipo de Fardella te acompaña con disponibilidad, alternativas y asesoramiento personalizado.' ); ?></p><div class="inquiry-notes"><span><i class="fa-solid fa-check"></i> Respuesta personalizada</span><span><i class="fa-solid fa-check"></i> <?php echo esc_html( $retail ? 'Asesoramiento directo' : 'Asesoramiento comercial' ); ?></span><span><i class="fa-solid fa-check"></i> Envíos a todo el país</span></div></div>
+		<div class="inquiry-intro fade-in"><p class="eyebrow dark"><?php echo esc_html( $retail ? 'Armá tu consulta' : 'Atención mayorista' ); ?></p><h2 id="inquiry-title">Contanos qué<br><em>necesitás.</em></h2><p><?php echo esc_html( $retail ? 'Dejanos tus datos y contanos qué producto estás buscando. En Sprint Coffee te ayudamos con disponibilidad, alternativas y asesoramiento personalizado.' : 'Dejanos los datos de tu comercio y contanos qué productos estás buscando. El equipo de Fardella te acompaña con disponibilidad, alternativas y asesoramiento personalizado.' ); ?></p><div class="inquiry-notes"><span><i class="fa-solid fa-check"></i> Respuesta personalizada</span><span><i class="fa-solid fa-check"></i> <?php echo esc_html( $retail ? 'Asesoramiento directo' : 'Asesoramiento comercial' ); ?></span><span><i class="fa-solid fa-check"></i> Envíos a todo el país</span></div></div>
 		<form class="inquiry-form fade-in" data-inquiry-form>
 			<div class="form-grid"><label><span>Nombre y apellido *</span><input type="text" name="nombre" autocomplete="name" required placeholder="Tu nombre"></label><?php if ( $retail ) : ?><label><span>Tu bicicleta</span><input type="text" name="bicicleta" autocomplete="off" placeholder="Marca o modelo, si lo sabés"></label><?php else : ?><label><span>Comercio *</span><input type="text" name="comercio" autocomplete="organization" required placeholder="Nombre de tu bicicletería"></label><?php endif; ?><label><span>Email *</span><input type="email" name="email" autocomplete="email" required placeholder="tuemail@ejemplo.com"></label><label><span>Teléfono</span><input type="tel" name="telefono" autocomplete="tel" placeholder="11 0000 0000"></label><label class="form-wide"><span>¿Qué estás buscando? *</span><select name="interes" required><option value="">Elegí una opción</option><?php if ( ! $retail ) : ?><option>Cuenta mayorista</option><?php endif; ?><option>Bicicletas</option><option>Cámaras, cubiertas o transmisión</option><option>Accesorios</option><option>Consulta sobre un pedido</option><option>Otro producto</option></select></label><label class="form-wide"><span>Tu consulta *</span><textarea name="mensaje" rows="4" required placeholder="Contanos los productos, cantidades o cualquier detalle que nos ayude a orientarte."></textarea></label></div>
 			<div class="form-submit"><button class="button button-accent" type="submit">Preparar consulta <i class="fa-solid fa-arrow-right"></i></button><p data-form-status aria-live="polite">La consulta se prepara en tu correo para que puedas revisarla antes de enviarla.</p></div>
@@ -143,8 +143,8 @@ $retail = fardella_is_retail_store();
 	</section>
 
 	<section class="feature-banner section-pad" id="contacto">
-		<div class="feature-copy"><p class="eyebrow"><?php echo esc_html( $retail ? 'Atención directa' : 'Atención a comercios' ); ?></p><h2>¿Buscás<br><em>algo más?</em></h2><p><?php echo esc_html( $retail ? 'Consultanos por bicicletas, repuestos, accesorios o cualquier duda sobre tu compra.' : 'Consultanos por productos, disponibilidad, condiciones comerciales o asistencia con tu cuenta mayorista.' ); ?></p><div class="contact-actions"><a class="button button-light" href="mailto:info@fardella.com.ar">Escribinos <i class="fa-solid fa-envelope"></i></a><a class="contact-phone" href="tel:+541160204963">11-6020-4963 <i class="fa-solid fa-phone"></i></a></div></div>
-		<div class="feature-mark" aria-hidden="true">FARDELLA</div>
+		<div class="feature-copy"><p class="eyebrow"><?php echo esc_html( $retail ? 'Atención directa' : 'Atención a comercios' ); ?></p><h2>¿Buscás<br><em>algo más?</em></h2><p><?php echo esc_html( $retail ? 'Consultanos por bicicletas, repuestos, accesorios o cualquier duda sobre tu compra.' : 'Consultanos por productos, disponibilidad, condiciones comerciales o asistencia con tu cuenta mayorista.' ); ?></p><div class="contact-actions"><a class="button button-light" href="mailto:<?php echo esc_attr( $retail ? 'info@sprintcoffee.com.ar' : 'info@fardella.com.ar' ); ?>">Escribinos <i class="fa-solid fa-envelope"></i></a><a class="contact-phone" href="tel:+541160204963">11-6020-4963 <i class="fa-solid fa-phone"></i></a></div></div>
+		<div class="feature-mark" aria-hidden="true"><?php echo esc_html( $retail ? 'SPRINT COFFEE' : 'FARDELLA' ); ?></div>
 	</section>
 </main>
 <?php get_footer(); ?>

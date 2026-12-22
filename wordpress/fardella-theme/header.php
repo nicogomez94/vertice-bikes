@@ -30,24 +30,24 @@ if ( function_exists( 'fardella_catalog_data' ) ) {
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php wp_head(); ?>
 </head>
-<body <?php body_class( is_front_page() ? 'fardella-site' : 'fardella-site inner-page' ); ?>>
+<body <?php body_class( ( is_front_page() ? 'fardella-site' : 'fardella-site inner-page' ) . ( $retail ? ' sprint-coffee' : '' ) ); ?>>
 <?php wp_body_open(); ?>
 <div class="announcement">
-	<span>FARDELLA S.A.</span>
-	<span><?php echo esc_html( $retail ? 'Ciclismo desde 1939' : 'Distribuidor mayorista desde 1939' ); ?></span>
+	<span><?php echo esc_html( $retail ? 'SPRINT COFFEE' : 'FARDELLA S.A.' ); ?></span>
+	<span><?php echo esc_html( $retail ? 'Cyclist coffee shop' : 'Distribuidor mayorista desde 1939' ); ?></span>
 	<span>Envíos a todo el país</span>
 </div>
 <header class="site-header">
 	<button class="icon-button menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
-	<a class="wordmark" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Fardella S.A., inicio">
-		<img src="<?php echo esc_url( $theme_uri . '/assets/images/fardella/logo-fardella-official.png' ); ?>" alt="Fardella S.A.">
+	<a class="wordmark" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( $retail ? 'Sprint Coffee, inicio' : 'Fardella S.A., inicio' ); ?>">
+		<img src="<?php echo esc_url( $theme_uri . ( $retail ? '/assets/images/sprint-coffee/logo.png' : '/assets/images/fardella/logo-fardella-official.png' ) ); ?>" alt="<?php echo esc_attr( $retail ? 'Sprint Coffee' : 'Fardella S.A.' ); ?>">
 	</a>
 	<nav class="desktop-nav" aria-label="Navegación principal">
 		<a href="<?php echo esc_url( home_url( '/#categorias' ) ); ?>">Categorías</a>
 		<div class="catalog-dropdown">
 			<button class="catalog-dropdown-toggle" type="button" aria-expanded="false" aria-controls="catalog-dropdown-menu">Productos <i class="fa-solid fa-chevron-down"></i></button>
 			<div class="catalog-dropdown-menu" id="catalog-dropdown-menu" aria-hidden="true">
-				<div class="catalog-dropdown-heading"><span>Catálogo Fardella</span><strong>Elegí por tipo de producto</strong></div>
+				<div class="catalog-dropdown-heading"><span><?php echo esc_html( $retail ? 'Catálogo Sprint Coffee' : 'Catálogo Fardella' ); ?></span><strong>Elegí por tipo de producto</strong></div>
 				<div class="catalog-dropdown-grid">
 					<?php foreach ( $catalog_categories as $category_slug => $category_name ) : ?>
 						<a href="<?php echo esc_url( home_url( '/product-category/' . $category_slug . '/' ) ); ?>"><i class="fa-solid fa-angle-right"></i><span><strong><?php echo esc_html( $category_name ); ?></strong><small>Ver productos</small></span></a>

@@ -5501,3 +5501,101 @@ p {
     padding-top: 88px;
   }
 }
+
+/* Sprint Coffee: identidad independiente de la tienda minorista. */
+.sprint-coffee {
+  --ink: #263239;
+  --ink-soft: #35424a;
+  --red: #e96b38;
+  --red-bright: #f57840;
+  --paper: #f8f7f3;
+  --white: #ffffff;
+  --muted: #657178;
+  --line: rgba(38, 50, 57, .16);
+  --display: "Barlow Condensed", sans-serif;
+  --body: "Manrope", sans-serif;
+}
+
+.sprint-coffee .announcement {
+  background: #263239;
+}
+
+.sprint-coffee .site-header {
+  background: #fff;
+  border-bottom-color: rgba(38, 50, 57, .12);
+}
+
+.sprint-coffee .site-header > .wordmark {
+  width: 164px;
+  height: 72px;
+}
+
+.sprint-coffee .wordmark img {
+  mix-blend-mode: normal;
+  object-fit: contain;
+}
+
+.sprint-coffee .hero-cinematic {
+  background: #20303a;
+}
+
+.sprint-coffee .hero-shade {
+  background:
+    linear-gradient(90deg, rgba(25, 36, 43, .96) 0%, rgba(25, 36, 43, .88) 38%, rgba(25, 36, 43, .27) 75%, rgba(25, 36, 43, .08) 100%),
+    linear-gradient(0deg, rgba(25, 36, 43, .32), transparent 60%);
+}
+
+.sprint-coffee .hero-kicker > span,
+.sprint-coffee .category-card,
+.sprint-coffee .product-card,
+.sprint-coffee .brand-card,
+.sprint-coffee .why-card {
+  border-color: rgba(245, 120, 64, .28);
+}
+
+.sprint-coffee .hero-kicker .eyebrow,
+.sprint-coffee .eyebrow {
+  color: #ffae84;
+}
+
+.sprint-coffee .eyebrow.dark {
+  color: #c95024;
+}
+
+.sprint-coffee .button-accent,
+.sprint-coffee .quick-add {
+  background: #eb6d37;
+}
+
+.sprint-coffee .button-accent:hover,
+.sprint-coffee .quick-add:hover {
+  background: #d35a29;
+}
+
+.sprint-coffee .feature-banner {
+  background: #263239;
+}
+
+.sprint-coffee .feature-mark {
+  color: rgba(255, 255, 255, .07);
+  font-size: 9vw;
+}
+
+.sprint-coffee .footer {
+  background: #202a30;
+}
+
+.sprint-coffee .footer-brand {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #fff;
+  padding: 13px;
+}
+
+@media (max-width: 849px) {
+  .sprint-coffee .site-header > .wordmark {
+    width: 138px;
+    height: 66px;
+  }
+}

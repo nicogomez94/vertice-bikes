@@ -17,7 +17,7 @@ if ( post_password_required() ) {
 }
 
 $terms         = wp_get_post_terms( get_the_ID(), 'product_cat' );
-$category_name = $terms ? $terms[0]->name : 'Catálogo Fardella';
+$category_name = $terms ? $terms[0]->name : ( fardella_is_retail_store() ? 'Sprint Coffee' : 'Catálogo Fardella' );
 $is_wholesale  = fardella_is_wholesale_customer();
 $is_pending    = is_user_logged_in() && in_array( 'fardella_wholesale_pending', (array) wp_get_current_user()->roles, true );
 $can_purchase  = $product->is_purchasable();

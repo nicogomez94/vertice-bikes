@@ -12,6 +12,7 @@ Las instalaciones, bases de datos y sesiones son independientes. El tema fuente 
 - Sprint Coffee se instaló desde el paquete Duplicator minorista, disponible en [Drive](https://drive.google.com/drive/folders/16qS4aKhhHdn_sHJa9Mo0EarM0D_qA-NE). Su archivo original tiene SHA-256 `d4af446d69959c2572cc02fd72b03873c1ee9dcbef67d64ae715bf86e26b0987`.
 - La instalación previa de Sprint Coffee quedó en `/home/fardellacom/sprintcoffee-previous-20261230` y su base `fardellacom_wp946` se conservó sin modificaciones.
 - Los archivos previos de ambos sitios se guardaron en `/home/fardellacom/wordpress-backups/` como `minorista-predeploy-20261230-1708.tar.gz` y `mayorista-predeploy-20261230-1708.tar.gz`.
+- La versión minorista publicada también quedó respaldada en `minorista-live-20261230.tar.gz` (SHA-256 `26492a0ee93c8990b27bb38bf23513fa0308726b4e892718743a3553ac4405a2`) y en el SQL local `minorista-live-fardellacom_retail26.sql.gz`.
 - Hay una copia local adicional de esos archivos y de los SQL en `~/Documents/Fardella-private-backups/2026-12-30/`, fuera de Git.
 - Los datos de acceso al panel van en un documento restringido, nunca en este repositorio.
 

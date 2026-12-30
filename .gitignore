@@ -1,0 +1,10 @@
+.DS_Store
+/pepe.md
+/tmp/
+/handoff/
+/tutorial-wordpress-fardella.md
+/wordpress/dist/
+*.sql
+*.sql.gz
+*.tar.gz
+*.daf

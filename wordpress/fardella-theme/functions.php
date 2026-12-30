@@ -90,7 +90,7 @@ function fardella_enqueue_assets() {
 		'fardellaForms',
 		array(
 			'debug' => FARDELLA_FORMS_DEBUG,
-			'contactEmail' => fardella_is_retail_store() ? 'info@sprintcoffee.com.ar' : 'info@fardella.com.ar',
+			'contactEmail' => fardella_is_retail_store() ? 'brumma.arg@gmail.com' : 'info@fardella.com.ar',
 		)
 	);
 }
